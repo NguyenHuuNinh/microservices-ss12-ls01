@@ -28,4 +28,20 @@ public class MedicineController {
         medicine.setId(id);
         return ResponseEntity.ok(medicineService.updateMedicine(medicine));
     }
+
+    @PutMapping("/sell/{id}")
+    public void sellMedicine(@PathVariable Long id) {
+        Thread thread1 = new Thread(() -> {
+            String rsBuy = medicineService.sellMedicine(id);
+            System.out.println("Người dùng 1 : " + rsBuy);
+        });
+
+        Thread thread2 = new Thread(() -> {
+            String rsBuy = medicineService.sellMedicine(id);
+            System.out.println("Người dùng 2 : " + rsBuy);
+        });
+
+        thread2.start();
+        thread1.start();
+    }
 }

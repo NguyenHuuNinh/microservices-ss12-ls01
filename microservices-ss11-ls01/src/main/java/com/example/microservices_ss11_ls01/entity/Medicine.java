@@ -21,4 +21,5 @@ public class Medicine implements Serializable {
     private String category;
     private BigDecimal price;
     private String description;
+    private Integer quantity;
 }
